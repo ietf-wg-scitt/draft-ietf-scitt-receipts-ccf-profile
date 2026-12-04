@@ -114,3 +114,12 @@ for f in "$inclusion_dir"/valid/*.cbor "$inclusion_dir"/invalid/*.cbor; do
 done
 
 python3 "$inclusion_dir/verify.py" "$inclusion_dir"
+
+mixed_dir="$script_dir/mixed-receipts"
+
+for f in "$mixed_dir"/valid/*.cbor "$mixed_dir"/invalid/*.cbor; do
+    echo "Validating ${f#"$script_dir"/} against CCF_Receipt"
+    cddl chk/all.cddl validate "$f"
+done
+
+python3 "$mixed_dir/verify.py" "$mixed_dir"
