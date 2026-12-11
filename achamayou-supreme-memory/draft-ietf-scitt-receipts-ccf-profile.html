@@ -1277,7 +1277,7 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
         <h3 id="name-merkle-tree-shape">
 <a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-merkle-tree-shape" class="section-name selfRef">Merkle Tree Shape</a>
         </h3>
-<p id="section-2.1-1">A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for <code>CCF_LEDGER_SHA256</code> is <code>SHA256</code> (SHA-256, as defined in <span>[<a href="#FIPS180-4" class="cite xref">FIPS180-4</a>]</span>), whose <code>HASH_SIZE</code> is 32 bytes.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<p id="section-2.1-1">A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for <code>CCF_LEDGER_SHA256</code> is <code>SHA256</code> (SHA-256, as defined in <span>[<a href="#RFC6234" class="cite xref">RFC6234</a>]</span>), whose <code>HASH_SIZE</code> is 32 bytes.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
 <p id="section-2.1-2">The Merkle Tree encodes an ordered list of <code>n</code> transactions T_n = {T[0], T[1], ..., T[n-1]}. Each transaction T[i] is serialized to a byte string d[i] as defined in <a href="#transaction-components" class="auto internal xref">Section 2.2</a>, giving the list D_n = {d[0], d[1], ..., d[n-1]}. We define the Merkle Tree Hash (MTH) function, which takes as input such a list of serialized transactions, and outputs a single HASH_SIZE byte string called the Merkle root hash, by induction on the list.<a href="#section-2.1-2" class="pilcrow">¶</a></p>
 <p id="section-2.1-3">This function is defined as follows:<a href="#section-2.1-3" class="pilcrow">¶</a></p>
 <p id="section-2.1-4">The hash of an empty list is the hash of an empty string:<a href="#section-2.1-4" class="pilcrow">¶</a></p>
@@ -1868,10 +1868,6 @@ Clients can mitigate this risk in two ways: by regularly auditing the consistenc
 <a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
-<dt id="FIPS180-4">[FIPS180-4]</dt>
-        <dd>
-<span class="refAuthor">National Institute of Standards and Technology (NIST)</span>, <span class="refTitle">"Secure Hash Standard (SHS)"</span>, <span class="seriesInfo">FIPS PUB 180-4</span>, <span class="seriesInfo">DOI 10.6028/NIST.FIPS.180-4</span>, <time datetime="2015-08" class="refDate">August 2015</time>, <span>&lt;<a href="https://doi.org/10.6028/NIST.FIPS.180-4">https://doi.org/10.6028/NIST.FIPS.180-4</a>&gt;</span>. </dd>
-<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
@@ -1879,6 +1875,10 @@ Clients can mitigate this risk in two ways: by regularly auditing the consistenc
 <dt id="RFC3629">[RFC3629]</dt>
         <dd>
 <span class="refAuthor">Yergeau, F.</span>, <span class="refTitle">"UTF-8, a transformation format of ISO 10646"</span>, <span class="seriesInfo">STD 63</span>, <span class="seriesInfo">RFC 3629</span>, <span class="seriesInfo">DOI 10.17487/RFC3629</span>, <time datetime="2003-11" class="refDate">November 2003</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc3629">https://www.rfc-editor.org/rfc/rfc3629</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6234">[RFC6234]</dt>
+        <dd>
+<span class="refAuthor">Eastlake 3rd, D.</span> and <span class="refAuthor">T. Hansen</span>, <span class="refTitle">"US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF)"</span>, <span class="seriesInfo">RFC 6234</span>, <span class="seriesInfo">DOI 10.17487/RFC6234</span>, <time datetime="2011-05" class="refDate">May 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6234">https://www.rfc-editor.org/rfc/rfc6234</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
         <dd>

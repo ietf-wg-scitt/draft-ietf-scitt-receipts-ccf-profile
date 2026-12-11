@@ -141,7 +141,7 @@ Table of Contents
    A CCF ledger is a binary Merkle Tree constructed from a hash function
    H, which is defined from the log type.  For instance, the hash
    function for CCF_LEDGER_SHA256 is SHA256 (SHA-256, as defined in
-   [FIPS180-4]), whose HASH_SIZE is 32 bytes.
+   [RFC6234]), whose HASH_SIZE is 32 bytes.
 
    The Merkle Tree encodes an ordered list of n transactions T_n =
    {T[0], T[1], ..., T[n-1]}. Each transaction T[i] is serialized to a
@@ -764,12 +764,6 @@ Table of Contents
 
 9.1.  Normative References
 
-   [FIPS180-4]
-              National Institute of Standards and Technology (NIST),
-              "Secure Hash Standard (SHS)", FIPS PUB 180-4,
-              DOI 10.6028/NIST.FIPS.180-4, August 2015,
-              <https://doi.org/10.6028/NIST.FIPS.180-4>.
-
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
               DOI 10.17487/RFC2119, March 1997,
@@ -778,6 +772,11 @@ Table of Contents
    [RFC3629]  Yergeau, F., "UTF-8, a transformation format of ISO
               10646", STD 63, RFC 3629, DOI 10.17487/RFC3629, November
               2003, <https://www.rfc-editor.org/rfc/rfc3629>.
+
+   [RFC6234]  Eastlake 3rd, D. and T. Hansen, "US Secure Hash Algorithms
+              (SHA and SHA-based HMAC and HKDF)", RFC 6234,
+              DOI 10.17487/RFC6234, May 2011,
+              <https://www.rfc-editor.org/rfc/rfc6234>.
 
    [RFC8174]  Leiba, B., "Ambiguity of Uppercase vs Lowercase in RFC
               2119 Key Words", BCP 14, RFC 8174, DOI 10.17487/RFC8174,
