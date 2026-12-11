@@ -5,10 +5,10 @@
 SCITT                                                        H. Birkholz
 Internet-Draft                                            Fraunhofer SIT
 Intended status: Standards Track                      A. Delignat-Lavaud
-Expires: 25 April 2027                                        C. Fournet
+Expires: 14 June 2027                                         C. Fournet
                                                              A. Chamayou
                                                       Microsoft Research
-                                                         22 October 2026
+                                                        11 December 2026
 
 
                      CCF Profile for COSE Receipts
@@ -19,8 +19,8 @@ Abstract
    This document defines a new verifiable data structure (VDS) type for
    COSE Receipts and the associated inclusion and consistency proofs,
    specifically designed for append-only logs produced by the
-   Confidential Consortium Framework (CCF) to provide stronger tamper-
-   evidence guarantees.
+   Confidential Consortium Framework (CCF) to provide tamper-evidence
+   guarantees.
 
 Status of This Memo
 
@@ -37,7 +37,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 25 April 2027.
+   This Internet-Draft will expire on 14 June 2027.
 
 Copyright Notice
 
@@ -93,10 +93,10 @@ Table of Contents
    proof is still consistent with the new state of the VDS at a later
    time.
 
-   In this document, we define a new type of VDS and the associated
-   inclusion and consistency proofs for an application of the
-   Confidential Consortium Framework (CCF) ledger that implements the
-   SCITT Architecture defined in [RFC9943].  This VDS carries indexed
+   This document defines a new type of VDS and the associated inclusion
+   and consistency proofs for an application of the Confidential
+   Consortium Framework (CCF) ledger that implements the SCITT
+   Architecture defined in [RFC9943].  This VDS carries indexed
    transaction information in a binary Merkle Tree, where new
    transactions are appended to the right, so that the binary
    decomposition of the index of a transaction can be interpreted as the
@@ -133,8 +133,8 @@ Table of Contents
    in Section 8.1.1.
 
    The placeholder TBD_1 denotes the algorithm identifier, with
-   requested assignment 2.  The CDDL and examples use this requested
-   value pending IANA allocation; it is not an assigned value.
+   requested assignment 2.  The CDDL uses this requested value pending
+   IANA allocation; it is not an assigned value.
 
 2.1.  Merkle Tree Shape
 
@@ -146,10 +146,10 @@ Table of Contents
    The Merkle Tree encodes an ordered list of n transactions T_n =
    {T[0], T[1], ..., T[n-1]}. Each transaction T[i] is serialized to a
    byte string d[i] as defined in Section 2.2, giving the list D_n =
-   {d[0], d[1], ..., d[n-1]}. We define the Merkle Tree Hash (MTH)
-   function, which takes as input such a list of serialized
-   transactions, and outputs a single HASH_SIZE byte string called the
-   Merkle root hash, by induction on the list.
+   {d[0], d[1], ..., d[n-1]}. The Merkle Tree Hash (MTH) function takes
+   as input such a list of serialized transactions and outputs a single
+   HASH_SIZE byte string called the Merkle root hash, defined by
+   induction on the list.
 
    This function is defined as follows:
 
