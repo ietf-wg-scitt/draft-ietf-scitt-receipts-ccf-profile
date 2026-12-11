@@ -46,7 +46,11 @@ author:
   country: UK
 
 normative:
+  RFC3629:
+  RFC6234:
+  RFC8610:
   RFC8949:
+  RFC9052:
   RFC9162:
   RFC9942: cose-receipts
   RFC9943: scitt-architecture
@@ -105,7 +109,7 @@ The placeholder `TBD_1` denotes the algorithm identifier, with requested assignm
 
 ## Merkle Tree Shape {#merkle-tree-shape}
 
-A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for `CCF_LEDGER_SHA256` is `SHA256`, whose `HASH_SIZE` is 32 bytes.
+A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for `CCF_LEDGER_SHA256` is `SHA256` (SHA-256, as defined in {{RFC6234}}), whose `HASH_SIZE` is 32 bytes.
 
 The Merkle Tree encodes an ordered list of `n` transactions T_n = \{T\[0\], T\[1\], ..., T\[n-1\]\}. Each transaction T\[i\] is serialized to a byte string d\[i\] as defined in {{transaction-components}}, giving the list D_n = \{d\[0\], d\[1\], ..., d\[n-1\]\}. We define the Merkle Tree Hash (MTH) function, which takes as input such a list of serialized transactions, and outputs a single HASH_SIZE byte string called the Merkle root hash, by induction on the list.
 
@@ -140,7 +144,7 @@ where:
 
 ## Transaction Components {#transaction-components}
 
-Each leaf in a CCF ledger carries the following components:
+Each leaf in a CCF ledger carries the following components, specified using the Concise Data Definition Language (CDDL) {{RFC8610}}:
 
 ~~~ cddl
 ccf-leaf = [
@@ -165,13 +169,13 @@ d[i] = internal-transaction-hash
 ~~~
 {: #transaction-serialization title="Transaction Serialization"}
 
-where HASH(internal-evidence) is the digest of the UTF-8 encoding of the `internal-evidence` text string. The leaf hash MTH(\{d\[i\]\}) = HASH(d\[i\]) is therefore HASH(internal-transaction-hash \|\| HASH(internal-evidence) \|\| data-hash), which is the value computed by the first step of `compute_root` in {{ccf-inclusion-receipt-verification}}. Note that the proof carries `internal-evidence` itself rather than its digest: revealing the evidence is what demonstrates that the transaction was committed (see below).
+where HASH(internal-evidence) is the digest of the UTF-8 {{RFC3629}} encoding of the `internal-evidence` text string. The leaf hash MTH(\{d\[i\]\}) = HASH(d\[i\]) is therefore HASH(internal-transaction-hash \|\| HASH(internal-evidence) \|\| data-hash), which is the value computed by the first step of `compute_root` in {{ccf-inclusion-receipt-verification}}. Note that the proof carries `internal-evidence` itself rather than its digest: revealing the evidence is what demonstrates that the transaction was committed (see below).
 
 The `internal-transaction-hash` and `internal-evidence` values are internal to the CCF implementation. They can be safely ignored by receipt Verifiers, but they commit the transparency service (TS) to the whole tree contents and may be used for additional, CCF-specific auditing.
 
 `internal-transaction-hash` is a hash over the complete entry in the {{CCF-Ledger-Format}}, and `internal-evidence` is a revealable {{CCF-Commit-Evidence}} value that allows early persistence of ledger entries before distributed consensus can be established. This mechanism is useful to implement high-throughput transparency applications in Trusted Execution Environments (TEEs) that only provide a limited amount of memory, while maintaining high availability afforded by distributed consensus. Using a secure one-way function `f` to publish an `f(x)` commitment to an `x` value that can be revealed at a later time is a common feature of distributed protocols ({{COIN-FLIPPING}}). The hash function used for `internal-transaction-hash` is the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
 
-`data-hash` is the hash of the bytes of the Signed Statement as registered: the `COSE_Sign1` encoding with CBOR tag 18 retained ({{Section 6.1 of -scitt-architecture}}) and an empty unprotected header map ({{Section 6.3 of -scitt-architecture}}), other elements as submitted. The hash function used for `data-hash` is also the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
+`data-hash` is the hash of the bytes of the Signed Statement as registered: the `COSE_Sign1` ({{Section 4.2 of RFC9052}}) encoding with CBOR tag 18 retained ({{Section 6.1 of -scitt-architecture}}) and an empty unprotected header map ({{Section 6.3 of -scitt-architecture}}), other elements as submitted. The hash function used for `data-hash` is also the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
 
 `data-hash` captures the Signed Statement, not the Transparent Statement of {{Section 7 of -scitt-architecture}}, which adds Receipts to that unprotected header. A Verifier holding a Transparent Statement recovers the preimage as follows:
 
@@ -205,7 +209,7 @@ Unlike some other tree algorithms, neither the index of the element nor the size
 
 ## CCF Inclusion Proof Signature {#ccf-inclusion-proof-signature}
 
-The proof signature for a CCF inclusion proof is a COSE signature (encoded with the `COSE_Sign1` CBOR type) which includes the following additional requirements for protected and unprotected headers. These follow the conventions of {{Section 5.2.1 of -cose-receipts}}; the corresponding CDDL is given in {{receipt-usage}}. Please note that there may be additional header parameters defined by the application.
+The proof signature for a CCF inclusion proof is a COSE {{RFC9052}} signature (encoded with the `COSE_Sign1` CBOR type) which includes the following additional requirements for protected and unprotected headers. These follow the conventions of {{Section 5.2.1 of -cose-receipts}}; the corresponding CDDL is given in {{receipt-usage}}. Please note that there may be additional header parameters defined by the application.
 
 The protected header parameters for the CCF inclusion proof signature MUST include the following:
 
@@ -224,7 +228,7 @@ After decoding each `ccf-inclusion-proof` byte string, the Verifier MUST validat
 * the byte string is valid CBOR ({{Section 5.3.1 of RFC8949}}), in particular the map has no duplicate keys;
 * the map has the keys `leaf` (1) and `path` (2);
 * `internal-transaction-hash` is a byte string of exactly HASH_SIZE (32) bytes;
-* `internal-evidence` is a text string of 1 to 1024 bytes of valid UTF-8;
+* `internal-evidence` is a text string of 1 to 1024 bytes of valid UTF-8 ({{RFC3629}});
 * `data-hash` is a byte string of exactly HASH_SIZE (32) bytes;
 * `path` is an array, each element of which is an array of exactly two items: a boolean and a byte string of exactly HASH_SIZE (32) bytes.
 
