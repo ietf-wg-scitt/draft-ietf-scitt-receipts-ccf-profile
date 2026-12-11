@@ -46,16 +46,8 @@ author:
   country: UK
 
 normative:
-  FIPS180-4:
-    title: "Secure Hash Standard (SHS)"
-    author:
-      - org: National Institute of Standards and Technology (NIST)
-    date: 2015-08
-    seriesinfo:
-      FIPS PUB: "180-4"
-      DOI: "10.6028/NIST.FIPS.180-4"
-    target: "https://doi.org/10.6028/NIST.FIPS.180-4"
   RFC3629:
+  RFC6234:
   RFC8610:
   RFC8949:
   RFC9052:
@@ -117,7 +109,7 @@ The placeholder `TBD_1` denotes the algorithm identifier, with requested assignm
 
 ## Merkle Tree Shape {#merkle-tree-shape}
 
-A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for `CCF_LEDGER_SHA256` is `SHA256` (SHA-256, as defined in {{FIPS180-4}}), whose `HASH_SIZE` is 32 bytes.
+A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for `CCF_LEDGER_SHA256` is `SHA256` (SHA-256, as defined in {{RFC6234}}), whose `HASH_SIZE` is 32 bytes.
 
 The Merkle Tree encodes an ordered list of `n` transactions T_n = \{T\[0\], T\[1\], ..., T\[n-1\]\}. Each transaction T\[i\] is serialized to a byte string d\[i\] as defined in {{transaction-components}}, giving the list D_n = \{d\[0\], d\[1\], ..., d\[n-1\]\}. We define the Merkle Tree Hash (MTH) function, which takes as input such a list of serialized transactions, and outputs a single HASH_SIZE byte string called the Merkle root hash, by induction on the list.
 
