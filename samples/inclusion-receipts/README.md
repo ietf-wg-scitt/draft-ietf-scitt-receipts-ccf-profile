@@ -8,7 +8,7 @@ The leaves:
 
 ```
 L = [ internal-transaction-hash: SHA-256("its"),
-      internal-evidence:         "ce:2.5:" followed by 64 "a",
+      revealable-evidence:       "ce:2.5:" followed by 64 "a",
       data-hash:                 SHA-256("statement") ]
 ```
 
@@ -16,7 +16,7 @@ The `root-as-leaf` vectors take a tree of two leaves, `L` on the left and a leaf
 
 ```
 internal-transaction-hash = HASH(d(L))          the left child
-internal-evidence         = d(R)                the 96-byte serialization of R
+revealable-evidence       = d(R)                the 96-byte serialization of R
 data-hash                 = empty (in signature-*: the statement digest, 32 bytes)
 ```
 
@@ -29,14 +29,14 @@ Here d is the serialization of Transaction Components. For the two vectors with 
 | `valid/01-one-leaf-empty-path.cbor` | verifies, root `07a9c2f9dc15fedb52f83d2fc35d375e4b6720ffad9e389cc711de307802ce3a` | | 3, "The `path` is empty for a tree of size 1, whose root is the leaf hash"; 2.1, MTH of one entry |
 | `invalid/cddl-root-as-leaf-empty-data-hash.cbor` | rejected | `data-hash` is not 32 bytes | 2.2, `ccf-leaf`; 3.2, the `data-hash` check and `data-hash == statement_digest` |
 | `invalid/signature-root-as-leaf-data-hash-32.cbor` | rejected | the signature, because the root is another | 3.2, `verify_cose` over `compute_root` |
-| `invalid/utf8-root-as-leaf-evidence-not-utf8.cbor` | rejected | the proof is not valid CBOR: `internal-evidence` is a text string that is not valid UTF-8; its `data-hash` is empty too | 3.2, the first and the `internal-evidence` checks; RFC 8949 Section 5.3.1 |
+| `invalid/utf8-root-as-leaf-evidence-not-utf8.cbor` | rejected | the proof is not valid CBOR: `revealable-evidence` is a text string that is not valid UTF-8; its `data-hash` is empty too | 3.2, the first and the `revealable-evidence` checks; RFC 8949 Section 5.3.1 |
 
 keys.cbor holds the public test key. verify.py adapts the draft's inclusion-verification pseudocode for these fixed fixtures. Every root-as-leaf fixture is also checked with proof validation and the statement-digest comparison disabled. The two empty-data-hash fixtures must then verify, while the signature-* fixture must still fail signature verification. This is a fixture checker, not a complete profile verifier.
 
 The right leaf `R`:
 
-- `cddl-*` and `signature-*`: R uses the 32 ASCII bytes internal-transaction-hash-000001 as internal-transaction-hash, the text ce:2.5:51654972 as internal-evidence, and the 32 ASCII bytes data-hash-of-a-statement-0000001 as data-hash. The SHA-256 digest of the UTF-8 encoding of ce:2.5:51654972 is valid UTF-8, so the complete 96-byte d(R) is valid UTF-8. For cddl-*, the empty data-hash fails the size check and also differs from the expected statement digest. The signed root is `28a11a835421faebbf4addb5623ad27dca5753798d52182c6f8d0d234577def8`.
-- `utf8-*`: R uses the SHA-256 digest of the ASCII bytes its as internal-transaction-hash, the text ce:2.5: followed by 64 lowercase b characters as internal-evidence, and the SHA-256 digest of the ASCII bytes statement as data-hash. For this particular choice of R, the 96-byte d(R) is not valid UTF-8. This does not imply that every serialization made from hash outputs is invalid UTF-8. The signed root is `7d78bec57d533d3192f1047b1b47cf6042a37be62cd5fcfa6dc88bb1e52e4cf4`.
+- `cddl-*` and `signature-*`: R uses the 32 ASCII bytes internal-transaction-hash-000001 as internal-transaction-hash, the text ce:2.5:51654972 as revealable-evidence, and the 32 ASCII bytes data-hash-of-a-statement-0000001 as data-hash. The SHA-256 digest of the UTF-8 encoding of ce:2.5:51654972 is valid UTF-8, so the complete 96-byte d(R) is valid UTF-8. For cddl-*, the empty data-hash fails the size check and also differs from the expected statement digest. The signed root is `28a11a835421faebbf4addb5623ad27dca5753798d52182c6f8d0d234577def8`.
+- `utf8-*`: R uses the SHA-256 digest of the ASCII bytes its as internal-transaction-hash, the text ce:2.5: followed by 64 lowercase b characters as revealable-evidence, and the SHA-256 digest of the ASCII bytes statement as data-hash. For this particular choice of R, the 96-byte d(R) is not valid UTF-8. This does not imply that every serialization made from hash outputs is invalid UTF-8. The signed root is `7d78bec57d533d3192f1047b1b47cf6042a37be62cd5fcfa6dc88bb1e52e4cf4`.
 
 ## Checks
 
