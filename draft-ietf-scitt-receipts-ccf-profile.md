@@ -93,13 +93,22 @@ Compared to {{RFC9162}}, the leaves of CCF trees carry additional internal infor
 1. To bind the full details of the transaction executed, which is a superset of what is exposed in the proof and captures internal details useful for detailed system audit, but not for application purposes.
 1. To allow the distributed system executing the application logic in Trusted Execution Environments (TEEs) to persist signatures to storage early. Receipt production is only enabled once transactions are fully committed by the consensus protocol.
 
+While this profile originated with and is named after CCF {{CCF}}, the Merkle Tree construction, wire format, and verification algorithms defined in this document are self-contained and can be used by any Transparency Service implementing the `CCF_LEDGER_SHA256` VDS.
+
 ## Requirements Notation
 
 {::boilerplate bcp14-tagged}
 
+## Terminology
+
+In addition to the terminology defined in {{-cose-receipts}} and {{-scitt-architecture}}, this document uses the following terms:
+
+* **Operator**: The entity responsible for deploying, maintaining, and recovering the infrastructure executing a Transparency Service using the `CCF_LEDGER_SHA256` VDS.
+* **Successor network**: A Transparency Service instance with a distinct service identity that extends the Statement Sequence of a previous Transparency Service instance, for example to recover service continuity after a failure.
+
 # Description of the Confidential Consortium Framework Ledger Verifiable Data Structure
 
-This document defines `CCF_LEDGER_SHA256` for append-only CCF transaction ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and signatures produced via Trusted Execution Environments. The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
+This document defines `CCF_LEDGER_SHA256` for append-only CCF transaction ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and digital signatures, which may be produced within Trusted Execution Environments ({{trusted-execution-environments}}). The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
 
 The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL and examples use this requested value pending IANA allocation; it is not an assigned value.
 
@@ -140,7 +149,7 @@ where:
 
 ## Transaction Components {#transaction-components}
 
-Each leaf in a CCF ledger carries the following components:
+Each leaf in the Merkle Tree carries the following components:
 
 ~~~ cddl
 ccf-leaf = [
@@ -148,7 +157,7 @@ ccf-leaf = [
   internal-transaction-hash: bstr .size 32
 
   ; Text string of at most 1024 bytes
-  internal-evidence: tstr .size (1..1024)
+  revealable-evidence: tstr .size (1..1024)
 
   ; Byte string of size HASH_SIZE(32)
   data-hash: bstr .size 32
@@ -156,20 +165,20 @@ ccf-leaf = [
 ~~~
 {: #ccf-leaf-cddl title="CCF Leaf CDDL"}
 
-The `ccf-leaf` array is the representation of these components in an inclusion proof ({{ccf-inclusion-proofs}}). It is not what is hashed into the tree. The serialized transaction d\[i\] that is input to MTH in {{merkle-tree-shape}} is the byte string of length 3 * HASH_SIZE obtained by concatenating the internal transaction hash, the hash of the internal evidence, and the data hash:
+The `ccf-leaf` array is the representation of these components in an inclusion proof ({{ccf-inclusion-proofs}}). It is not what is hashed into the tree. The serialized transaction d\[i\] that is input to MTH in {{merkle-tree-shape}} is the byte string of length 3 * HASH_SIZE obtained by concatenating the internal transaction hash, the hash of the revealable evidence, and the data hash:
 
 ~~~
 d[i] = internal-transaction-hash
-       || HASH(internal-evidence)
+       || HASH(revealable-evidence)
        || data-hash
 ~~~
 {: #transaction-serialization title="Transaction Serialization"}
 
-where HASH(internal-evidence) is the digest of the UTF-8 encoding of the `internal-evidence` text string. The leaf hash MTH(\{d\[i\]\}) = HASH(d\[i\]) is therefore HASH(internal-transaction-hash \|\| HASH(internal-evidence) \|\| data-hash), which is the value computed by the first step of `compute_root` in {{ccf-inclusion-receipt-verification}}. Note that the proof carries `internal-evidence` itself rather than its digest: revealing the evidence is what demonstrates that the transaction was committed (see below).
+where HASH(revealable-evidence) is the digest of the UTF-8 encoding of the `revealable-evidence` text string. The leaf hash MTH(\{d\[i\]\}) = HASH(d\[i\]) is therefore HASH(internal-transaction-hash \|\| HASH(revealable-evidence) \|\| data-hash), which is the value computed by the first step of `compute_root` in {{ccf-inclusion-receipt-verification}}. Note that the proof carries `revealable-evidence` itself rather than its digest: revealing the evidence is what demonstrates that the transaction was committed (see below).
 
-The `internal-transaction-hash` and `internal-evidence` values are internal to the CCF implementation. They can be safely ignored by receipt Verifiers, but they commit the transparency service (TS) to the whole tree contents and may be used for additional, CCF-specific auditing.
+The specific contents and formats of `internal-transaction-hash` and `revealable-evidence` are deliberately left open, in the same way Registration Policies are left open in {{-scitt-architecture}}. Both values are opaque to receipt Verifiers, which only validate them as specified in {{ccf-inclusion-proofs}} and include them in the leaf hash calculation without parsing or recomputing them. They nevertheless commit the Transparency Service to the full internal transaction state and may be used for additional, implementation-specific auditing.
 
-`internal-transaction-hash` is a hash over the complete entry in the {{CCF-Ledger-Format}}, and `internal-evidence` is a revealable {{CCF-Commit-Evidence}} value that allows early persistence of ledger entries before distributed consensus can be established. This mechanism is useful to implement high-throughput transparency applications in Trusted Execution Environments (TEEs) that only provide a limited amount of memory, while maintaining high availability afforded by distributed consensus. Using a secure one-way function `f` to publish an `f(x)` commitment to an `x` value that can be revealed at a later time is a common feature of distributed protocols ({{COIN-FLIPPING}}). The hash function used for `internal-transaction-hash` is the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
+`internal-transaction-hash` is a digest binding the complete internal transaction executed by the Transparency Service. `revealable-evidence` is a text string used in a commit-then-reveal scheme ({{COIN-FLIPPING}}): because the Merkle Tree hashes `HASH(revealable-evidence)` while inclusion proofs require the `revealable-evidence` plaintext itself, a distributed Transparency Service can sign and persist a Merkle root before consensus commits a transaction, and withholding `revealable-evidence` prevents a valid inclusion proof from being constructed until commit. Once the transaction is committed, revealing `revealable-evidence` allows receipts to be issued without re-signing the tree. This mechanism is useful to implement high-throughput transparency applications in Trusted Execution Environments (TEEs) that only provide a limited amount of memory, while maintaining high availability afforded by distributed consensus. For example, in CCF {{CCF}}, `internal-transaction-hash` is a hash over the complete entry in the {{CCF-Ledger-Format}}, and `revealable-evidence` is a {{CCF-Commit-Evidence}} value. The hash function used for `internal-transaction-hash` is the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
 
 `data-hash` is the hash of the bytes of the Signed Statement as registered: the `COSE_Sign1` encoding with CBOR tag 18 retained ({{Section 6.1 of -scitt-architecture}}) and an empty unprotected header map ({{Section 6.3 of -scitt-architecture}}), other elements as submitted. The hash function used for `data-hash` is also the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
 
@@ -224,19 +233,19 @@ After decoding each `ccf-inclusion-proof` byte string, the Verifier MUST validat
 * the byte string is valid CBOR ({{Section 5.3.1 of RFC8949}}), in particular the map has no duplicate keys;
 * the map has the keys `leaf` (1) and `path` (2);
 * `internal-transaction-hash` is a byte string of exactly HASH_SIZE (32) bytes;
-* `internal-evidence` is a text string of 1 to 1024 bytes of valid UTF-8;
+* `revealable-evidence` is a text string of 1 to 1024 bytes of valid UTF-8;
 * `data-hash` is a byte string of exactly HASH_SIZE (32) bytes;
 * `path` is an array, each element of which is an array of exactly two items: a boolean and a byte string of exactly HASH_SIZE (32) bytes.
 
 Without these checks, since leaf and interior node hashes are not domain separated, an oversized path element lets an existing leaf be recomputed as if it were an interior node, so that a proof for a leaf and `data-hash` of the attacker's choosing still recomputes a validly signed root (a second-preimage-style forgery).
 
-CCF uses the following algorithm to verify an inclusion receipt:
+A Verifier uses the following algorithm to verify an inclusion receipt:
 
 ~~~
 compute_root(proof):
   h := HASH(
        proof.leaf.internal-transaction-hash
-           || HASH(proof.leaf.internal-evidence)
+           || HASH(proof.leaf.revealable-evidence)
            || proof.leaf.data-hash
        )
 
@@ -267,7 +276,7 @@ verify_inclusion_receipt(inclusion_receipt, statement_digest):
 
 `statement_digest` is the `data-hash` of the candidate Signed Statement, computed by the Verifier from the bytes of that Signed Statement as described in {{transaction-components}}; it MUST NOT be taken from the receipt. Every proof in the receipt MUST have a `data-hash` equal to `statement_digest`. This defines how the inclusion proofs of this profile are consumed ({{Section 4.4.1 of -cose-receipts}}), by applying them to the bytes of a candidate entry ({{Section 5.2.1 of -cose-receipts}}). If the receipt also carries consistency proofs, they MUST recompute the same root ({{receipt-usage}}).
 
-A description can also be found at {{CCF-Receipt-Verification}}.
+An example implementation description in CCF can be found at {{CCF-Receipt-Verification}}.
 
 # CCF Consistency Proofs {#ccf-consistency-proofs}
 
@@ -417,17 +426,19 @@ The security considerations of {{-cose-receipts}} apply.
 
 ## Trusted Execution Environments {#trusted-execution-environments}
 
-CCF networks of nodes rely on executing in TEEs to secure their function, in particular:
+Cryptographic verification of a Receipt does not require TEE attestation; however, distributed Transparency Services implementing `CCF_LEDGER_SHA256` (such as CCF {{CCF}}) may execute in TEEs to secure their operation, in particular:
 
-1. The evaluation of registration policies
+1. The evaluation of Registration Policies
 2. The creation and usage of receipt signing keys
 
-A compromise in the TEE platform used to execute the network may allow an attacker to produce invalid and divergent ledger branches.
-Clients can mitigate this risk in two ways: by regularly auditing the consistency of the CCF ledger, for instance by verifying consistency receipts ({{ccf-consistency-receipt-verification}}) from roots they hold to the current root; and by regularly fetching attestation information about the TEE instances, available in the ledger and from the network itself, and confirming that the nodes composing the network are running up-to-date, trusted platform components.
+When a Transparency Service relies on TEEs, a compromise in the TEE platform may allow an attacker to produce invalid or divergent ledger branches.
+Verifiers can mitigate this risk in two ways: by regularly auditing ledger consistency, for instance by verifying consistency receipts ({{ccf-consistency-receipt-verification}}) from roots they hold to the current root; and, where TEE attestation is available, by fetching attestation evidence for the service nodes and confirming they run up-to-date, trusted platform components.
 
 ## Operators {#operators}
 
-An operator has the ability to start successor networks with a distinct identity. The operator of a CCF network can recover the service by starting a successor network, for example a new CCF network with its own service identity, that endorses the ledger state of the previous instance. This provides service continuity after a catastrophic failure of a majority of the nodes. However, a malicious operator could exploit this mechanism and truncate the ledger’s history by initializing the successor network from an earlier ledger prefix, thereby omitting some later entries. Clients can mitigate this risk by auditing the successor ledger and verifying that their latest known receipts from the prior service are included in the successor’s ledger.
+An Operator can recover a Transparency Service after a catastrophic failure of a majority of its nodes by starting a successor network with a distinct service identity that endorses the ledger state of the previous instance. However, a malicious Operator could exploit this mechanism to truncate the ledger's history by initializing the successor network from an earlier ledger prefix, omitting later entries.
+
+Verifiers can mitigate this risk by checking continuity across the transition, for example by verifying consistency receipts ({{ccf-consistency-receipt-verification}}) or confirming that their latest known receipts from the prior service are included in the successor network's ledger. Whether a Verifier trusts a successor network's signing key is determined by its trust policy ({{consistency-receipts-security}}); external trust anchors or witness mechanisms are out of scope of this document.
 
 ## Consistency Receipts {#consistency-receipts-security}
 
@@ -449,7 +460,7 @@ This document requests IANA to add the following new value to the "COSE Verifiab
 
 * Name: CCF_LEDGER_SHA256
 * Value: TBD_1 (requested assignment 2)
-* Description: Append-only CCF transaction ledgers protected by SHA-256 Merkle Trees and signatures produced via Trusted Execution Environments.
+* Description: Append-only CCF transaction ledgers protected by SHA-256 Merkle Trees and digital signatures.
 * Reference: {{&SELF}}
 * Change Controller: IETF
 
