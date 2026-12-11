@@ -1749,17 +1749,17 @@ unprotected-header-map = {
         <h3 id="name-trusted-execution-environme">
 <a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-trusted-execution-environme" class="section-name selfRef">Trusted Execution Environments</a>
         </h3>
-<p id="section-7.1-1">CCF networks of nodes rely on executing in TEEs to secure their function, in particular:<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-1">Cryptographic verification of a Receipt does not require TEE attestation; however, distributed Transparency Services implementing <code>CCF_LEDGER_SHA256</code> (such as CCF <span>[<a href="#CCF" class="cite xref">CCF</a>]</span>) may execute in TEEs to secure their operation, in particular:<a href="#section-7.1-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="normal type-1" id="section-7.1-2">
 <li id="section-7.1-2.1">
-            <p id="section-7.1-2.1.1">The evaluation of registration policies<a href="#section-7.1-2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-7.1-2.1.1">The evaluation of Registration Policies<a href="#section-7.1-2.1.1" class="pilcrow">¶</a></p>
 </li>
           <li id="section-7.1-2.2">
             <p id="section-7.1-2.2.1">The creation and usage of receipt signing keys<a href="#section-7.1-2.2.1" class="pilcrow">¶</a></p>
 </li>
         </ol>
-<p id="section-7.1-3">A compromise in the TEE platform used to execute the network may allow an attacker to produce invalid and divergent ledger branches.
-Clients can mitigate this risk in two ways: by regularly auditing the consistency of the CCF ledger, for instance by verifying consistency receipts (<a href="#ccf-consistency-receipt-verification" class="auto internal xref">Figure 9</a>) from roots they hold to the current root; and by regularly fetching attestation information about the TEE instances, available in the ledger and from the network itself, and confirming that the nodes composing the network are running up-to-date, trusted platform components.<a href="#section-7.1-3" class="pilcrow">¶</a></p>
+<p id="section-7.1-3">When a Transparency Service relies on TEEs, a compromise in the TEE platform may allow an attacker to produce invalid or divergent ledger branches.
+Verifiers can mitigate this risk in two ways: by regularly auditing ledger consistency, for instance by verifying consistency receipts (<a href="#ccf-consistency-receipt-verification" class="auto internal xref">Figure 9</a>) from roots they hold to the current root; and, where TEE attestation is available, by fetching attestation evidence for the service nodes and confirming they run up-to-date, trusted platform components.<a href="#section-7.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="operators">
@@ -1767,7 +1767,8 @@ Clients can mitigate this risk in two ways: by regularly auditing the consistenc
         <h3 id="name-operators">
 <a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-operators" class="section-name selfRef">Operators</a>
         </h3>
-<p id="section-7.2-1">An operator has the ability to start successor networks with a distinct identity. The operator of a CCF network can recover the service by starting a successor network, for example a new CCF network with its own service identity, that endorses the ledger state of the previous instance. This provides service continuity after a catastrophic failure of a majority of the nodes. However, a malicious operator could exploit this mechanism and truncate the ledger’s history by initializing the successor network from an earlier ledger prefix, thereby omitting some later entries. Clients can mitigate this risk by auditing the successor ledger and verifying that their latest known receipts from the prior service are included in the successor’s ledger.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+<p id="section-7.2-1">An Operator can recover a Transparency Service after a catastrophic failure of a majority of its nodes by starting a successor network with a distinct service identity that endorses the ledger state of the previous instance. However, a malicious Operator could exploit this mechanism to truncate the ledger's history by initializing the successor network from an earlier ledger prefix, omitting later entries.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+<p id="section-7.2-2">Verifiers can mitigate this risk by checking continuity across the transition, for example by verifying consistency receipts (<a href="#ccf-consistency-receipt-verification" class="auto internal xref">Figure 9</a>) or confirming that their latest known receipts from the prior service are included in the successor network's ledger. Whether a Verifier trusts a successor network's signing key is determined by its trust policy (<a href="#consistency-receipts-security" class="auto internal xref">Section 7.3</a>); external trust anchors or witness mechanisms are out of scope of this document.<a href="#section-7.2-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="consistency-receipts-security">
