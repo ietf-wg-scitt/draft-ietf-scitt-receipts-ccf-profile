@@ -148,9 +148,9 @@ Table of Contents
    This document defines CCF_LEDGER_SHA256 for append-only CCF
    transaction ledgers containing a mix of public and confidential
    information.  These ledgers are integrity-protected by a Merkle Tree
-   and signatures produced via Trusted Execution Environments.  The
-   registration request for this verifiable data structure is specified
-   in Section 8.1.1.
+   and digital signatures, which may be produced within Trusted
+   Execution Environments (Section 7.1).  The registration request for
+   this verifiable data structure is specified in Section 8.1.1.
 
    The placeholder TBD_1 denotes the algorithm identifier, with
    requested assignment 2.  The CDDL and examples use this requested
@@ -256,7 +256,7 @@ Table of Contents
    ([COIN-FLIPPING]): because the Merkle Tree hashes HASH(revealable-
    evidence) while inclusion proofs require the revealable-evidence
    plaintext itself, a distributed Transparency Service can sign and
-   persist a Merkle root before consensus commits a transaction, while
+   persist a Merkle root before consensus commits a transaction, and
    withholding revealable-evidence prevents a valid inclusion proof from
    being constructed until commit.  Once the transaction is committed,
    revealing revealable-evidence allows receipts to be issued without
@@ -751,8 +751,7 @@ Table of Contents
    *  Value: TBD_1 (requested assignment 2)
 
    *  Description: Append-only CCF transaction ledgers protected by
-      SHA-256 Merkle Trees and signatures produced via Trusted Execution
-      Environments.
+      SHA-256 Merkle Trees and digital signatures.
 
    *  Reference: RFCthis
 
