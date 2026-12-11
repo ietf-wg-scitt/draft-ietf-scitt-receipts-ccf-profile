@@ -79,7 +79,7 @@ entity:
 
 --- abstract
 
-This document defines a new verifiable data structure (VDS) type for COSE Receipts and the associated inclusion and consistency proofs, specifically designed for append-only logs produced by the Confidential Consortium Framework (CCF) to provide stronger tamper-evidence guarantees.
+This document defines a new verifiable data structure (VDS) type for COSE Receipts and the associated inclusion and consistency proofs, specifically designed for append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees.
 
 --- middle
 
@@ -87,7 +87,7 @@ This document defines a new verifiable data structure (VDS) type for COSE Receip
 
 The COSE Receipts document {{-cose-receipts}} defines a common framework for expressing different types of proofs about verifiable data structures (VDS), providing a standardized way to convey trust-relevant evidence. For instance, inclusion proofs guarantee to a verifier that a given serializable element is recorded at a given state of the VDS, while consistency proofs are used to establish that an inclusion proof is still consistent with the new state of the VDS at a later time.
 
-In this document, we define a new type of VDS and the associated inclusion and consistency proofs for an application of the Confidential Consortium Framework (CCF) ledger that implements the SCITT Architecture defined in {{-scitt-architecture}}. This VDS carries indexed transaction information in a binary Merkle Tree, where new transactions are appended to the right, so that the binary decomposition of the index of a transaction can be interpreted as the position in the tree if 0 represents the left branch and 1 the right branch.
+This document defines a new type of VDS and the associated inclusion and consistency proofs for an application of the Confidential Consortium Framework (CCF) ledger that implements the SCITT Architecture defined in {{-scitt-architecture}}. This VDS carries indexed transaction information in a binary Merkle Tree, where new transactions are appended to the right, so that the binary decomposition of the index of a transaction can be interpreted as the position in the tree if 0 represents the left branch and 1 the right branch.
 Compared to {{RFC9162}}, the leaves of CCF trees carry additional internal information for the following purposes:
 
 1. To bind the full details of the transaction executed, which is a superset of what is exposed in the proof and captures internal details useful for detailed system audit, but not for application purposes.
@@ -101,13 +101,13 @@ Compared to {{RFC9162}}, the leaves of CCF trees carry additional internal infor
 
 This document defines `CCF_LEDGER_SHA256` for append-only CCF transaction ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and signatures produced via Trusted Execution Environments. The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
 
-The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL and examples use this requested value pending IANA allocation; it is not an assigned value.
+The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL uses this requested value pending IANA allocation; it is not an assigned value.
 
 ## Merkle Tree Shape {#merkle-tree-shape}
 
 A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for `CCF_LEDGER_SHA256` is `SHA256`, whose `HASH_SIZE` is 32 bytes.
 
-The Merkle Tree encodes an ordered list of `n` transactions T_n = \{T\[0\], T\[1\], ..., T\[n-1\]\}. Each transaction T\[i\] is serialized to a byte string d\[i\] as defined in {{transaction-components}}, giving the list D_n = \{d\[0\], d\[1\], ..., d\[n-1\]\}. We define the Merkle Tree Hash (MTH) function, which takes as input such a list of serialized transactions, and outputs a single HASH_SIZE byte string called the Merkle root hash, by induction on the list.
+The Merkle Tree encodes an ordered list of `n` transactions T_n = \{T\[0\], T\[1\], ..., T\[n-1\]\}. Each transaction T\[i\] is serialized to a byte string d\[i\] as defined in {{transaction-components}}, giving the list D_n = \{d\[0\], d\[1\], ..., d\[n-1\]\}. The Merkle Tree Hash (MTH) function takes as input such a list of serialized transactions and outputs a single HASH_SIZE byte string called the Merkle root hash, defined by induction on the list.
 
 This function is defined as follows:
 
