@@ -227,7 +227,7 @@ The unprotected header for a CCF inclusion proof signature MUST include the foll
 
 * `vdp` (label 396): map. This header conveys the verifiable data structure proofs, keyed by proof type. It MUST contain the `inclusion-proof` (-1) key, whose value is an array of one or more `ccf-inclusion-proof` values as defined above. The proof type is identified solely by this key; no other header parameter is used to convey it.
 
-The payload of the signature is the CCF ledger Merkle root digest, and MUST be detached in order to force verifiers to recompute the root from the inclusion proofs in the unprotected header. This provides a safeguard against implementation errors that use the payload of the signature but do not recompute the root from the inclusion proof. When the array contains more than one inclusion proof, every proof MUST compute to the same root.
+The payload of the signature is the Merkle Tree root digest, and MUST be detached ({{Section 4.4 of -cose-receipts}}) in order to force Verifiers to recompute the root from the inclusion proofs in the unprotected header. This provides a safeguard against implementation errors that use the payload of the signature but do not recompute the root from the inclusion proof. When the array contains more than one inclusion proof, every proof MUST compute to the same root.
 
 ## Inclusion Proof Verification Algorithm
 
