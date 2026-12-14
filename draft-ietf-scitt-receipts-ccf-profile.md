@@ -111,7 +111,7 @@ In addition to the terminology defined in {{-cose-receipts}} and {{-scitt-archit
 
 # Description of the Confidential Consortium Framework Ledger Verifiable Data Structure
 
-This document defines `CCF_LEDGER_SHA256` for append-only CCF transaction ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and digital signatures, which may be produced within Trusted Execution Environments ({{trusted-execution-environments}}). The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
+This document defines `CCF_LEDGER_SHA256` for append-only SCITT ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and digital signatures, which may be produced within Trusted Execution Environments ({{trusted-execution-environments}}). The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
 
 The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL and examples use this requested value pending IANA allocation; it is not an assigned value.
 
