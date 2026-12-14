@@ -355,12 +355,12 @@ Table of Contents
       identified solely by this key; no other header parameter is used
       to convey it.
 
-   The payload of the signature is the CCF ledger Merkle root digest,
-   and MUST be detached in order to force verifiers to recompute the
-   root from the inclusion proofs in the unprotected header.  This
-   provides a safeguard against implementation errors that use the
-   payload of the signature but do not recompute the root from the
-   inclusion proof.  When the array contains more than one inclusion
+   The payload of the signature is the Merkle Tree root digest, and MUST
+   be detached (Section 4.4 of [RFC9942]) in order to force Verifiers to
+   recompute the root from the inclusion proofs in the unprotected
+   header.  This provides a safeguard against implementation errors that
+   use the payload of the signature but do not recompute the root from
+   the inclusion proof.  When the array contains more than one inclusion
    proof, every proof MUST compute to the same root.
 
 3.2.  Inclusion Proof Verification Algorithm
