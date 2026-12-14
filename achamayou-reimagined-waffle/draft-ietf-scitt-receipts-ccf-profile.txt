@@ -5,10 +5,10 @@
 SCITT                                                        H. Birkholz
 Internet-Draft                                            Fraunhofer SIT
 Intended status: Standards Track                      A. Delignat-Lavaud
-Expires: 14 June 2027                                         C. Fournet
+Expires: 17 June 2027                                         C. Fournet
                                                              A. Chamayou
                                                       Microsoft Research
-                                                        11 December 2026
+                                                        14 December 2026
 
 
                      CCF Profile for COSE Receipts
@@ -16,11 +16,15 @@ Expires: 14 June 2027                                         C. Fournet
 
 Abstract
 
-   This document defines a new verifiable data structure (VDS) type for
-   COSE Receipts and the associated inclusion and consistency proofs,
-   specifically designed for append-only logs produced by the
-   Confidential Consortium Framework (CCF) to provide stronger tamper-
-   evidence guarantees.
+   This document defines a new verifiable data structure (VDS) type
+   (called CCF_LEDGER_SHA256) for COSE Receipts and the associated
+   inclusion and consistency proofs, whose design was initially
+   triggered by append-only logs produced by the Confidential Consortium
+   Framework (CCF) to provide tamper-evidence guarantees.
+
+   The Merkle Tree construction, wire format, and verification
+   algorithms defined in this document can be used by any Transparency
+   Service implementing the CCF_LEDGER_SHA256 VDS.
 
 Status of This Memo
 
@@ -37,7 +41,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 14 June 2027.
+   This Internet-Draft will expire on 17 June 2027.
 
 Copyright Notice
 
