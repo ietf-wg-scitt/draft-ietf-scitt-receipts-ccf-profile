@@ -79,7 +79,9 @@ entity:
 
 --- abstract
 
-This document defines a new verifiable data structure (VDS) type for COSE Receipts and the associated inclusion and consistency proofs, specifically designed for append-only logs produced by the Confidential Consortium Framework (CCF) to provide stronger tamper-evidence guarantees.
+This document defines a new verifiable data structure (VDS) type (called `CCF_LEDGER_SHA256`) for COSE Receipts and the associated inclusion and consistency proofs, whose design was initially triggered by append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees.
+
+The Merkle Tree construction, wire format, and verification algorithms defined in this document can be used by any Transparency Service implementing the `CCF_LEDGER_SHA256` VDS.
 
 --- middle
 
