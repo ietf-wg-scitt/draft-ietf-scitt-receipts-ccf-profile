@@ -458,9 +458,9 @@ Verification does not establish that the signed value is itself a Merkle Tree Ha
 
 # Operational Considerations {#operational-considerations}
 
-When an Operator starts a successor network ({{operators}}) with a new service identity, publishing and distributing the new signing key to Verifiers is deployment-specific (for example, via out-of-band governance, PKI, or configured trust-store updates, as outlined in {{-scitt-architecture}}). Key discovery is separate from trust: a Verifier accepts a successor network's signing key only according to its trust policy ({{consistency-receipts-security}}), and Operators should ensure that continuity evidence (such as consistency receipts from prior roots) is available so Verifiers can verify ledger continuity across the transition.
+Publishing a successor network's signing key ({{operators}}) is deployment-specific (for example, via out-of-band governance, PKI, or trust-store updates); discovery is separate from trust policy ({{consistency-receipts-security}}), and Operators need to keep continuity evidence available so Verifiers can verify the transition.
 
-The schedule for consistency audits ({{trusted-execution-environments}}) is determined by deployment policy and risk tolerance. Frequent auditing narrows the window for detecting ledger equivocation or a compromised Transparency Service, at the cost of additional connectivity and verification overhead; deployments with offline or intermittent Verifiers may delegate periodic consistency monitoring to dedicated auditors or witness services.
+Consistency audit schedules ({{trusted-execution-environments}}) depend on deployment risk tolerance and connectivity, trading detection latency against verification overhead; offline or intermittent Verifiers may rely on dedicated auditors for periodic checks.
 
 # IANA Considerations
 
