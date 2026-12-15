@@ -426,11 +426,7 @@ At least one of `inclusion-proof` and `consistency-proof` MUST be present. All p
 
 # Privacy Considerations
 
-The privacy considerations of {{-cose-receipts}} apply.
-
-Every `ccf-inclusion-proof` exposes `internal-transaction-hash` and cleartext `revealable-evidence` (up to 1024 bytes) to any Verifier. Because their formats are left open by this profile ({{transaction-components}}), receipt producers are required by {{Section 6.2 of -cose-receipts}} to perform a privacy analysis of their chosen formats. In particular, embedding operational or transaction metadata in `revealable-evidence` (such as node identifiers, timestamps, or details of other ledger entries) discloses it to every Verifier, and low-entropy or predictable preimages for `internal-transaction-hash` can expose internal transaction state to offline guessing attacks. Because both fields are fixed per committed transaction, they also allow multiple receipts for the same entry to be linked.
-
-Although `CCF_LEDGER_SHA256` proofs omit explicit tree sizes and leaf indices, the length of `path` still reveals an approximate log size (see {{Section 6.1 of -cose-receipts}}), and repeated sibling hashes across receipts can reveal shared ancestors in the tree.
+The privacy considerations of {{-cose-receipts}} apply. Every `ccf-inclusion-proof` reveals `internal-transaction-hash` and cleartext `revealable-evidence` (up to 1024 bytes) to any Verifier. Because their formats are open ({{transaction-components}}), receipt producers are required by {{Section 6.2 of -cose-receipts}} to analyze what they expose: `revealable-evidence` discloses any embedded operational or ledger metadata in cleartext, and predictable preimages for `internal-transaction-hash` permit offline guessing of internal transaction state.
 
 # Security Considerations
 
