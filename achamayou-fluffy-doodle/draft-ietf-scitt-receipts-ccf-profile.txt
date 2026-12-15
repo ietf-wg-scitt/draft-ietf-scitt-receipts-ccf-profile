@@ -157,9 +157,9 @@ Table of Contents
    verifiable data structure is specified in Section 8.1.1.
 
       Note to the RFC Editor: The placeholder TBD_1 denotes the
-      algorithm identifier, with requested assignment 2.  The CDDL and
-      examples use this requested value pending IANA allocation; it is
-      not an assigned value.  Please update TBD_1 to the assigned value
+      algorithm identifier, with requested assignment 2.  The CDDL uses
+      this requested value pending IANA allocation; it is not an
+      assigned value.  Please update TBD_1 to the assigned value
       throughout the document and remove this note.
 
 2.1.  Merkle Tree Shape
