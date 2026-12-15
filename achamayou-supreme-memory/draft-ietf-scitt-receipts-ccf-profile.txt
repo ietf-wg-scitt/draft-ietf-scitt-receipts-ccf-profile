@@ -210,8 +210,9 @@ Table of Contents
 
 2.2.  Transaction Components
 
-   Each leaf in a CCF ledger carries the following components, specified
-   using the Concise Data Definition Language (CDDL) [RFC8610]:
+   Each leaf in the Merkle Tree carries the following components,
+   specified using the Concise Data Definition Language (CDDL)
+   [RFC8610]:
 
    ccf-leaf = [
      ; Byte string of size HASH_SIZE(32)
