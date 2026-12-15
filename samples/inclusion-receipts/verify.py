@@ -62,7 +62,7 @@ def validate_ccf_inclusion_proof(proof):
     if not (isinstance(its, bytes) and len(its) == 32):
         raise Refused("internal-transaction-hash")
     if not (isinstance(evidence, str) and 1 <= len(evidence.encode("utf-8")) <= 1024):
-        raise Refused("internal-evidence")
+        raise Refused("revealable-evidence")
     if not (isinstance(data_hash, bytes) and len(data_hash) == 32):
         raise Refused("data-hash")
     if not isinstance(path, list):
