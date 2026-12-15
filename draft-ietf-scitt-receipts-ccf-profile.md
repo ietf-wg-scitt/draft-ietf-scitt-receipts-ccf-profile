@@ -117,7 +117,7 @@ In addition to the terminology defined in {{-cose-receipts}} and {{-scitt-archit
 
 This document defines `CCF_LEDGER_SHA256` for append-only SCITT ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and digital signatures, which may be produced within Trusted Execution Environments ({{trusted-execution-environments}}). The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
 
-> Note to the RFC Editor: The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL uses this requested value pending IANA allocation; it is not an assigned value. Please update `TBD_1` to the assigned value throughout the document and remove this note.
+> Note to the RFC Editor: The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL uses this requested value pending IANA allocation; it is not an assigned value. Please replace `TBD_1` throughout this document with the value IANA assigns to `CCF_LEDGER_SHA256` (removing the `TBD_1 = 2` line in {{protected-header-map-cddl}}), replace "RFCthis" with the RFC number assigned to this document, and remove this note.
 
 ## Merkle Tree Shape {#merkle-tree-shape}
 
@@ -151,7 +151,6 @@ MTH(D_n) = HASH(MTH(D[0:k]) || MTH(D[k:n])),
 where:
 
 - \|\| denotes concatenation
-- : denotes concatenation of lists
 - D\[k1:k2\] = D'_(k2-k1) denotes the list \{d'\[0\] = d\[k1\], d'\[1\] = d\[k1+1\], ..., d'\[k2-k1-1\] = d\[k2-1\]\} of length (k2 - k1).
 
 ## Transaction Components {#transaction-components}
