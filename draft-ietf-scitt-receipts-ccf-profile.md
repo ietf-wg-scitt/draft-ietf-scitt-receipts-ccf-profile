@@ -83,7 +83,7 @@ entity:
 
 --- abstract
 
-This document defines a new verifiable data structure (VDS) type (called `CCF_LEDGER_SHA256`) for COSE Receipts and the associated inclusion and consistency proofs, originally designed for append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees.
+This document defines a new verifiable data structure (VDS) type (called `CCF_LEDGER_SHA256`) for COSE Receipts and the associated inclusion and consistency proofs, whose design was initially triggered by append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees.
 
 The Merkle Tree construction, wire format, and verification algorithms defined in this document can be used by any Transparency Service implementing the `CCF_LEDGER_SHA256` VDS.
 
@@ -117,7 +117,7 @@ In addition to the terminology defined in {{-cose-receipts}} and {{-scitt-archit
 
 This document defines `CCF_LEDGER_SHA256` for append-only SCITT ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and digital signatures, which may be produced within Trusted Execution Environments ({{trusted-execution-environments}}). The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
 
-> Note to the RFC Editor: The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL uses this requested value pending IANA allocation; it is not an assigned value. Please update `TBD_1` to the assigned value throughout the document and remove this note.
+> Note to the RFC Editor: The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL and examples use this requested value pending IANA allocation; it is not an assigned value. Please update `TBD_1` to the assigned value throughout the document and remove this note.
 
 ## Merkle Tree Shape {#merkle-tree-shape}
 
