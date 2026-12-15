@@ -156,7 +156,7 @@ where:
 
 ## Transaction Components {#transaction-components}
 
-Each leaf in a CCF ledger carries the following components, specified using the Concise Data Definition Language (CDDL) {{RFC8610}}:
+Each leaf in the Merkle Tree carries the following components, specified using the Concise Data Definition Language (CDDL) {{RFC8610}}:
 
 ~~~ cddl
 ccf-leaf = [
