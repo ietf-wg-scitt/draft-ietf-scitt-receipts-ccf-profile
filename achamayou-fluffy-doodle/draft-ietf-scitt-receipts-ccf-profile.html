@@ -10,7 +10,7 @@
 <meta content="Cedric Fournet" name="author">
 <meta content="Amaury Chamayou" name="author">
 <meta content="
-       This document defines a new verifiable data structure (VDS) type (called  CCF_LEDGER_SHA256 ) for COSE Receipts and the associated inclusion and consistency proofs, originally designed for append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees. 
+       This document defines a new verifiable data structure (VDS) type (called  CCF_LEDGER_SHA256 ) for COSE Receipts and the associated inclusion and consistency proofs, whose design was initially triggered by append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees. 
        The Merkle Tree construction, wire format, and verification algorithms defined in this document can be used by any Transparency Service implementing the  CCF_LEDGER_SHA256  VDS. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
@@ -1092,7 +1092,7 @@ svg {
 <h1 id="title">CCF Profile for COSE Receipts</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This document defines a new verifiable data structure (VDS) type (called <code>CCF_LEDGER_SHA256</code>) for COSE Receipts and the associated inclusion and consistency proofs, originally designed for append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document defines a new verifiable data structure (VDS) type (called <code>CCF_LEDGER_SHA256</code>) for COSE Receipts and the associated inclusion and consistency proofs, whose design was initially triggered by append-only logs produced by the Confidential Consortium Framework (CCF) to provide tamper-evidence guarantees.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">The Merkle Tree construction, wire format, and verification algorithms defined in this document can be used by any Transparency Service implementing the <code>CCF_LEDGER_SHA256</code> VDS.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
@@ -1296,7 +1296,7 @@ appear in all capitals, as shown here.<a href="#section-1.1-1" class="pilcrow">�
 <p id="section-2-1">This document defines <code>CCF_LEDGER_SHA256</code> for append-only SCITT ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and digital signatures, which may be produced within Trusted Execution Environments (<a href="#trusted-execution-environments" class="auto internal xref">Section 7.1</a>). The registration request for this verifiable data structure is specified in <a href="#tree-alg-registry" class="auto internal xref">Section 8.1.1</a>.<a href="#section-2-1" class="pilcrow">¶</a></p>
 <ul class="normal ulEmpty">
 <li class="normal ulEmpty" id="section-2-2.1">
-          <p id="section-2-2.1.1">Note to the RFC Editor: The placeholder <code>TBD_1</code> denotes the algorithm identifier, with requested assignment <code>2</code>. The CDDL uses this requested value pending IANA allocation; it is not an assigned value. Please update <code>TBD_1</code> to the assigned value throughout the document and remove this note.<a href="#section-2-2.1.1" class="pilcrow">¶</a></p>
+          <p id="section-2-2.1.1">Note to the RFC Editor: The placeholder <code>TBD_1</code> denotes the algorithm identifier, with requested assignment <code>2</code>. The CDDL and examples use this requested value pending IANA allocation; it is not an assigned value. Please update <code>TBD_1</code> to the assigned value throughout the document and remove this note.<a href="#section-2-2.1.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 <div id="merkle-tree-shape">
