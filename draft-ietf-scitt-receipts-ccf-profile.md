@@ -459,7 +459,7 @@ The registries in this section are defined by {{-cose-receipts}}.
 
 ### COSE Verifiable Data Structure Algorithms {#tree-alg-registry}
 
-This document requests IANA to add the following new value to the "COSE Verifiable Data Structure Algorithms" registry:
+This document requests IANA to add the following new value to the "COSE Verifiable Data Structure Algorithms" registry under the "CBOR Object Signing and Encryption (COSE)" registry group:
 
 * Name: CCF_LEDGER_SHA256
 * Value: TBD_1 (requested assignment 2)
@@ -469,7 +469,7 @@ This document requests IANA to add the following new value to the "COSE Verifiab
 
 ### COSE Verifiable Data Structure Proofs {#tree-proof-registry}
 
-This document requests IANA to add the following new entries to the "COSE Verifiable Data Structure Proofs" registry:
+This document requests IANA to add the following new entries to the "COSE Verifiable Data Structure Proofs" registry under the "CBOR Object Signing and Encryption (COSE)" registry group:
 
 * Verifiable Data Structure: TBD_1 (requested assignment 2)
 * Name: inclusion proofs
