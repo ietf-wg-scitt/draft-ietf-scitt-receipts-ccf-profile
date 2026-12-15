@@ -5,10 +5,10 @@
 SCITT                                                        H. Birkholz
 Internet-Draft                                            Fraunhofer SIT
 Intended status: Standards Track                      A. Delignat-Lavaud
-Expires: 17 June 2027                                         C. Fournet
+Expires: 18 June 2027                                         C. Fournet
                                                              A. Chamayou
                                                       Microsoft Research
-                                                        14 December 2026
+                                                        15 December 2026
 
 
                      CCF Profile for COSE Receipts
@@ -41,7 +41,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 17 June 2027.
+   This Internet-Draft will expire on 18 June 2027.
 
 Copyright Notice
 
@@ -750,7 +750,8 @@ Table of Contents
 8.1.1.  COSE Verifiable Data Structure Algorithms
 
    This document requests IANA to add the following new value to the
-   "COSE Verifiable Data Structure Algorithms" registry:
+   "COSE Verifiable Data Structure Algorithms" registry under the "CBOR
+   Object Signing and Encryption (COSE)" registry group:
 
    *  Name: CCF_LEDGER_SHA256
 
@@ -766,7 +767,8 @@ Table of Contents
 8.1.2.  COSE Verifiable Data Structure Proofs
 
    This document requests IANA to add the following new entries to the
-   "COSE Verifiable Data Structure Proofs" registry:
+   "COSE Verifiable Data Structure Proofs" registry under the "CBOR
+   Object Signing and Encryption (COSE)" registry group:
 
    *  Verifiable Data Structure: TBD_1 (requested assignment 2)
 
