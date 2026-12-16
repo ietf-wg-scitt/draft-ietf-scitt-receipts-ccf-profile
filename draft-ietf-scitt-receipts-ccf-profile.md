@@ -187,7 +187,7 @@ where HASH(revealable-evidence) is the digest of the UTF-8 {{RFC3629}} encoding 
 
 The specific contents and formats of `internal-transaction-hash` and `revealable-evidence` are deliberately left open, in the same way Registration Policies are left open in {{-scitt-architecture}}. Both values are opaque to receipt Verifiers, which only validate them as specified in {{ccf-inclusion-proofs}} and include them in the leaf hash calculation without parsing or recomputing them. They nevertheless commit the Transparency Service to the full internal transaction state and may be used for additional, implementation-specific auditing.
 
-`internal-transaction-hash` is a digest binding the complete internal transaction executed by the Transparency Service. `revealable-evidence` is a text string used in a commit-then-reveal scheme ({{COIN-FLIPPING}}): because the Merkle Tree hashes `HASH(revealable-evidence)` while inclusion proofs require the `revealable-evidence` plaintext itself, a distributed Transparency Service can sign and persist a Merkle root before consensus commits a transaction, and withholding `revealable-evidence` prevents a valid inclusion proof from being constructed until commit. Once the transaction is committed, revealing `revealable-evidence` allows receipts to be issued without re-signing the tree. This mechanism is useful to implement high-throughput transparency applications in Trusted Execution Environments (TEEs) that only provide a limited amount of memory, while maintaining high availability afforded by distributed consensus. For example, in CCF {{CCF}}, `internal-transaction-hash` is a hash over the complete entry in the {{CCF-Ledger-Format}}, and `revealable-evidence` is a {{CCF-Commit-Evidence}} value. The hash function used for `internal-transaction-hash` is the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
+`internal-transaction-hash` is a digest binding the complete internal transaction executed by the Transparency Service. `revealable-evidence` is a text string used in a commit-then-reveal scheme ({{COIN-FLIPPING}}): because the Merkle Tree hashes `HASH(revealable-evidence)` while inclusion proofs require the `revealable-evidence` plaintext itself, a distributed Transparency Service can sign and persist a Merkle root before consensus commits a transaction, and withholding `revealable-evidence` prevents a valid inclusion proof from being constructed until commit. For this commit-then-reveal property to hold, `revealable-evidence` MUST be unpredictable before it is revealed (for example, by including sufficient fresh cryptographic entropy kept secret until commit). Once the transaction is committed, revealing `revealable-evidence` allows receipts to be issued without re-signing the tree. This mechanism is useful to implement high-throughput transparency applications in Trusted Execution Environments (TEEs) that only provide a limited amount of memory, while maintaining high availability afforded by distributed consensus. For example, in CCF {{CCF}}, `internal-transaction-hash` is a hash over the complete entry in the {{CCF-Ledger-Format}}, and `revealable-evidence` is a {{CCF-Commit-Evidence}} value. The hash function used for `internal-transaction-hash` is the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
 
 `data-hash` is the hash of the bytes of the Signed Statement as registered: the `COSE_Sign1` ({{Section 4.2 of RFC9052}}) encoding with CBOR tag 18 retained ({{Section 6.1 of -scitt-architecture}}) and an empty unprotected header map ({{Section 6.3 of -scitt-architecture}}), other elements as submitted. The hash function used for `data-hash` is also the same hash function `H` as in the Merkle Tree construction for the selected verifiable data structure algorithm. For `CCF_LEDGER_SHA256`, this function is `SHA256`.
 
@@ -235,7 +235,7 @@ The unprotected header for a CCF inclusion proof signature MUST include the foll
 
 The payload of the signature is the Merkle Tree root digest, and MUST be detached ({{Section 4.4 of -cose-receipts}}) in order to force Verifiers to recompute the root from the inclusion proofs in the unprotected header. This provides a safeguard against implementation errors that use the payload of the signature but do not recompute the root from the inclusion proof. When the array contains more than one inclusion proof, every proof MUST compute to the same root.
 
-## Inclusion Proof Verification Algorithm
+## Inclusion Proof Verification Algorithm {#inclusion-proof-verification}
 
 Before applying this algorithm, the Verifier MUST have validated the `vdp` map as required in {{receipt-usage}}. After decoding each `ccf-inclusion-proof` byte string, the Verifier MUST validate that the decoded value is well constructed with regard to the schema defined in {{ccf-inclusion-proof-cddl}}, including {{ccf-leaf-cddl}} for the leaf, and MUST reject the proof before `compute_root` is called if any check fails. In particular:
 
@@ -317,7 +317,7 @@ The proof signature for a CCF consistency proof is a `COSE_Sign1` with the same 
 
 The payload is the newer root `R_n`, and MUST be detached. When the array contains more than one consistency proof, every proof MUST compute to the same newer root, and a Verifier MUST reject the receipt if any proof computes to a different one. The older root `R_m` is not carried by the receipt: the verifier already holds it, typically as the root recomputed from an inclusion receipt ({{ccf-inclusion-receipt-verification}}), and checks that at least one proof recomputes it. Other proofs in the same array may start from other older roots.
 
-## Consistency Proof Verification Algorithm
+## Consistency Proof Verification Algorithm {#consistency-proof-verification}
 
 Before applying this algorithm, the Verifier MUST have validated the `vdp` map as required in {{receipt-usage}}. After decoding each `ccf-consistency-proof` byte string, the Verifier MUST validate that the decoded value is well constructed with regard to the schema defined in {{ccf-consistency-proof-cddl}}, and MUST reject the proof before `compute_roots` is called if any check fails. In particular:
 
@@ -430,6 +430,8 @@ The privacy considerations of {{-cose-receipts}} apply. Every `ccf-inclusion-pro
 # Security Considerations
 
 The security considerations of {{-cose-receipts}} apply.
+
+Leaf and interior node hashes in `CCF_LEDGER_SHA256` are not domain separated by a prefix byte; instead, second-preimage resistance between leaves (3 * HASH_SIZE bytes) and interior nodes (2 * HASH_SIZE bytes) depends on Verifiers enforcing the length checks in {{inclusion-proof-verification}} and {{consistency-proof-verification}} before hashing.
 
 ## Trusted Execution Environments {#trusted-execution-environments}
 
