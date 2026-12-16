@@ -120,13 +120,13 @@ In addition to the terminology defined in {{-cose-receipts}} and {{-scitt-archit
 
 This document defines `CCF_LEDGER_SHA256` for append-only SCITT ledgers containing a mix of public and confidential information. These ledgers are integrity-protected by a Merkle Tree and digital signatures, which may be produced within Trusted Execution Environments ({{trusted-execution-environments}}). The registration request for this verifiable data structure is specified in {{tree-alg-registry}}.
 
-> Note to the RFC Editor: The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL and examples use this requested value pending IANA allocation; it is not an assigned value. Please update `TBD_1` to the assigned value throughout the document and remove this note.
+> Note to the RFC Editor: The placeholder `TBD_1` denotes the algorithm identifier, with requested assignment `2`. The CDDL uses this requested value pending IANA allocation; it is not an assigned value. Please replace `TBD_1` throughout this document with the value IANA assigns to `CCF_LEDGER_SHA256` (removing the `TBD_1 = 2` line in {{protected-header-map-cddl}}), replace "RFCthis" with the RFC number assigned to this document, and remove this note.
 
 ## Merkle Tree Shape {#merkle-tree-shape}
 
 A CCF ledger is a binary Merkle Tree constructed from a hash function H, which is defined from the log type. For instance, the hash function for `CCF_LEDGER_SHA256` is `SHA256` (SHA-256, as defined in {{RFC6234}}), whose `HASH_SIZE` is 32 bytes.
 
-The Merkle Tree encodes an ordered list of `n` transactions T_n = \{T\[0\], T\[1\], ..., T\[n-1\]\}. Each transaction T\[i\] is serialized to a byte string d\[i\] as defined in {{transaction-components}}, giving the list D_n = \{d\[0\], d\[1\], ..., d\[n-1\]\}. We define the Merkle Tree Hash (MTH) function, which takes as input such a list of serialized transactions, and outputs a single HASH_SIZE byte string called the Merkle root hash, by induction on the list.
+The Merkle Tree encodes an ordered list of `n` transactions T_n = \{T\[0\], T\[1\], ..., T\[n-1\]\}. Each transaction T\[i\] is serialized to a byte string d\[i\] as defined in {{transaction-components}}, giving the list D_n = \{d\[0\], d\[1\], ..., d\[n-1\]\}. The Merkle Tree Hash (MTH) function takes as input such a list of serialized transactions and outputs a single HASH_SIZE byte string called the Merkle root hash, defined by induction on the list.
 
 This function is defined as follows:
 
@@ -154,7 +154,6 @@ MTH(D_n) = HASH(MTH(D[0:k]) || MTH(D[k:n])),
 where:
 
 - \|\| denotes concatenation
-- : denotes concatenation of lists
 - D\[k1:k2\] = D'_(k2-k1) denotes the list \{d'\[0\] = d\[k1\], d'\[1\] = d\[k1+1\], ..., d'\[k2-k1-1\] = d\[k2-1\]\} of length (k2 - k1).
 
 ## Transaction Components {#transaction-components}
