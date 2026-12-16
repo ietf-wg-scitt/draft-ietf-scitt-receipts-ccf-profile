@@ -74,9 +74,12 @@ informative:
 
   COIN-FLIPPING:
     title: "Coin Flipping By Telephone - A Protocol For Solving Impossible Problems"
-    target: "https://dl.acm.org/doi/epdf/10.1145/1008908.1008911"
+    author:
+      - name: Manuel Blum
+    date: 1983-01
+    target: "https://dl.acm.org/doi/10.1145/1008908.1008911"
     seriesinfo:
-      DOI: 10.1145/1323293.1294280
+      DOI: 10.1145/1008908.1008911
 
 entity:
   SELF: "RFCthis"
@@ -216,7 +219,7 @@ ccf-inclusion-proof = bstr .cbor {
 ~~~
 {: #ccf-inclusion-proof-cddl title="CCF Inclusion Proof CDDL"}
 
-Unlike some other tree algorithms, neither the index of the element nor the size of the tree is explicit in the inclusion proof. Read from the leaf up, the left-or-right bits are the binary decomposition of the index for the first `k` elements, where `k` is the largest power of two not greater than the tree size; for later elements the proof may have fewer elements than the depth of the index, and the index cannot be read from the proof alone. The `path` is empty for a tree of size 1, whose root is the leaf hash.
+Unlike some other tree algorithms, neither the index of the element nor the size of the tree is explicit in the inclusion proof. Read from the leaf up, the left-or-right bits are the binary decomposition of the index for the first `p` elements, where `p` is the largest power of two not greater than the tree size; for later elements the proof may have fewer elements than the depth of the index, and the index cannot be read from the proof alone. The `path` is empty for a tree of size 1, whose root is the leaf hash.
 
 ## CCF Inclusion Proof Signature {#ccf-inclusion-proof-signature}
 
@@ -234,7 +237,7 @@ The payload of the signature is the Merkle Tree root digest, and MUST be detache
 
 ## Inclusion Proof Verification Algorithm
 
-After decoding each `ccf-inclusion-proof` byte string, the Verifier MUST validate that the decoded value is well constructed with regard to the schema defined in {{ccf-inclusion-proof-cddl}}, including {{ccf-leaf-cddl}} for the leaf, and MUST reject the proof before `compute_root` is called if any check fails. In particular:
+Before applying this algorithm, the Verifier MUST have validated the `vdp` map as required in {{receipt-usage}}. After decoding each `ccf-inclusion-proof` byte string, the Verifier MUST validate that the decoded value is well constructed with regard to the schema defined in {{ccf-inclusion-proof-cddl}}, including {{ccf-leaf-cddl}} for the leaf, and MUST reject the proof before `compute_root` is called if any check fails. In particular:
 
 * the byte string is valid CBOR ({{Section 5.3.1 of RFC8949}}), in particular the map has no duplicate keys;
 * the map has the keys `leaf` (1) and `path` (2);
@@ -245,7 +248,7 @@ After decoding each `ccf-inclusion-proof` byte string, the Verifier MUST validat
 
 Without these checks, since leaf and interior node hashes are not domain separated, an oversized path element lets an existing leaf be recomputed as if it were an interior node, so that a proof for a leaf and `data-hash` of the attacker's choosing still recomputes a validly signed root (a second-preimage-style forgery).
 
-A Verifier uses the following algorithm to verify an inclusion receipt:
+A Verifier uses the following algorithm to verify a single-type inclusion receipt (if the receipt also carries consistency proofs, the cross-type common-root requirement in {{receipt-usage}} governs):
 
 ~~~
 compute_root(proof):
@@ -325,7 +328,7 @@ Before applying this algorithm, the Verifier MUST have validated the `vdp` map a
 
 These checks ensure that `compute_roots` is only applied to well-formed proofs.
 
-A consistency receipt is verified against a trusted `older_root` as follows:
+A single-type consistency receipt is verified against a trusted `older_root` as follows (if the receipt also carries inclusion proofs, the cross-type common-root requirement in {{receipt-usage}} governs):
 
 ~~~
 compute_roots(proof):
@@ -422,9 +425,7 @@ At least one of `inclusion-proof` and `consistency-proof` MUST be present. All p
 
 # Privacy Considerations
 
-See the privacy considerations section of:
-
-*  {{-cose-receipts}}
+The privacy considerations of {{-cose-receipts}} apply. Every `ccf-inclusion-proof` reveals `internal-transaction-hash` and cleartext `revealable-evidence` (up to 1024 bytes) to any Verifier. Because their formats are open ({{transaction-components}}), receipt producers are required by {{Section 6.2 of -cose-receipts}} to analyze what they expose: `revealable-evidence` discloses any embedded operational or ledger metadata in cleartext, and predictable preimages for `internal-transaction-hash` permit offline guessing of internal transaction state.
 
 # Security Considerations
 
@@ -452,7 +453,13 @@ A consistency receipt relates two roots and establishes nothing about ledger con
 
 The receipt carries no tree sizes and the signature covers only the newer root, so sizes cannot be authenticated; none is needed. Because the older root is trusted and the newer root is signed, every node a passing proof folds is, barring a second preimage of `H`, a node of one of the two states, and every transaction of the older state is at the same position in the signed one. This holds whether or not the anchor is the canonical node of {{ccf-consistency-proofs}}.
 
-Verification does not establish that the signed value is itself a Merkle Tree Hash of {{merkle-tree-shape}}; that is attested by the Transparency Service, and a Transparency Service signing values that are not roots of its ledger is the misbehaviour addressed in {{trusted-execution-environments}} and {{operators}}. A Verifier that needs `m` or `n` MUST obtain them from a source it trusts independently of the receipt; this document does not define one.
+Verification does not establish that the signed value is itself a Merkle Tree Hash of {{merkle-tree-shape}}; that is attested by the Transparency Service, and a Transparency Service signing values that are not roots of its ledger is the misbehaviour addressed in {{trusted-execution-environments}} and {{operators}}. A Verifier that needs `m` or `n` cannot derive them from the receipt and relies on a source it trusts independently of the receipt; this document does not define one.
+
+# Operational Considerations {#operational-considerations}
+
+Publishing a successor network's signing key ({{operators}}) is deployment-specific (for example, via out-of-band governance, PKI, or trust-store updates); discovery is separate from trust policy ({{consistency-receipts-security}}), and Operators need to keep continuity evidence available so Verifiers can verify the transition.
+
+Consistency audit schedules ({{trusted-execution-environments}}) depend on deployment risk tolerance and connectivity, trading detection latency against verification overhead; offline or intermittent Verifiers may rely on dedicated auditors for periodic checks.
 
 # IANA Considerations
 
