@@ -5,10 +5,10 @@
 SCITT                                                        H. Birkholz
 Internet-Draft                                            Fraunhofer SIT
 Intended status: Standards Track                      A. Delignat-Lavaud
-Expires: 18 June 2027                                         C. Fournet
+Expires: 19 June 2027                                         C. Fournet
                                                              A. Chamayou
                                                       Microsoft Research
-                                                        15 December 2026
+                                                        16 December 2026
 
 
                      CCF Profile for COSE Receipts
@@ -41,7 +41,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 June 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -159,8 +159,10 @@ Table of Contents
       Note to the RFC Editor: The placeholder TBD_1 denotes the
       algorithm identifier, with requested assignment 2.  The CDDL uses
       this requested value pending IANA allocation; it is not an
-      assigned value.  Please update TBD_1 to the assigned value
-      throughout the document and remove this note.
+      assigned value.  Please replace TBD_1 throughout this document
+      with the value IANA assigns to CCF_LEDGER_SHA256 (removing the
+      TBD_1 = 2 line in Figure 10), replace "RFCthis" with the RFC
+      number assigned to this document, and remove this note.
 
 2.1.  Merkle Tree Shape
 
@@ -202,8 +204,6 @@ Table of Contents
    where:
 
    *  || denotes concatenation
-
-   *  : denotes concatenation of lists
 
    *  D[k1:k2] = D'_(k2-k1) denotes the list {d'[0] = d[k1], d'[1] =
       d[k1+1], ..., d'[k2-k1-1] = d[k2-1]} of length (k2 - k1).
