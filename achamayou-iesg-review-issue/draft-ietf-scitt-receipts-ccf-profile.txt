@@ -5,10 +5,10 @@
 SCITT                                                        H. Birkholz
 Internet-Draft                                            Fraunhofer SIT
 Intended status: Standards Track                      A. Delignat-Lavaud
-Expires: 18 June 2027                                         C. Fournet
+Expires: 19 June 2027                                         C. Fournet
                                                              A. Chamayou
                                                       Microsoft Research
-                                                        15 December 2026
+                                                        16 December 2026
 
 
                      CCF Profile for COSE Receipts
@@ -41,7 +41,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 18 June 2027.
+   This Internet-Draft will expire on 19 June 2027.
 
 Copyright Notice
 
@@ -158,10 +158,12 @@ Table of Contents
    verifiable data structure is specified in Section 9.1.1.
 
       Note to the RFC Editor: The placeholder TBD_1 denotes the
-      algorithm identifier, with requested assignment 2.  The CDDL and
-      examples use this requested value pending IANA allocation; it is
-      not an assigned value.  Please update TBD_1 to the assigned value
-      throughout the document and remove this note.
+      algorithm identifier, with requested assignment 2.  The CDDL uses
+      this requested value pending IANA allocation; it is not an
+      assigned value.  Please replace TBD_1 throughout this document
+      with the value IANA assigns to CCF_LEDGER_SHA256 (removing the
+      TBD_1 = 2 line in Figure 10), replace "RFCthis" with the RFC
+      number assigned to this document, and remove this note.
 
 2.1.  Merkle Tree Shape
 
@@ -173,10 +175,10 @@ Table of Contents
    The Merkle Tree encodes an ordered list of n transactions T_n =
    {T[0], T[1], ..., T[n-1]}. Each transaction T[i] is serialized to a
    byte string d[i] as defined in Section 2.2, giving the list D_n =
-   {d[0], d[1], ..., d[n-1]}. We define the Merkle Tree Hash (MTH)
-   function, which takes as input such a list of serialized
-   transactions, and outputs a single HASH_SIZE byte string called the
-   Merkle root hash, by induction on the list.
+   {d[0], d[1], ..., d[n-1]}. The Merkle Tree Hash (MTH) function takes
+   as input such a list of serialized transactions and outputs a single
+   HASH_SIZE byte string called the Merkle root hash, defined by
+   induction on the list.
 
    This function is defined as follows:
 
@@ -203,8 +205,6 @@ Table of Contents
    where:
 
    *  || denotes concatenation
-
-   *  : denotes concatenation of lists
 
    *  D[k1:k2] = D'_(k2-k1) denotes the list {d'[0] = d[k1], d'[1] =
       d[k1+1], ..., d'[k2-k1-1] = d[k2-1]} of length (k2 - k1).
