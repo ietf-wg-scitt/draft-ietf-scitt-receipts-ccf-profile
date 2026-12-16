@@ -78,13 +78,14 @@ Table of Contents
      7.1.  Trusted Execution Environments
      7.2.  Operators
      7.3.  Consistency Receipts
-   8.  IANA Considerations
-     8.1.  Additions to Existing Registries
-       8.1.1.  COSE Verifiable Data Structure Algorithms
-       8.1.2.  COSE Verifiable Data Structure Proofs
-   9.  References
-     9.1.  Normative References
-     9.2.  Informative References
+   8.  Operational Considerations
+   9.  IANA Considerations
+     9.1.  Additions to Existing Registries
+       9.1.1.  COSE Verifiable Data Structure Algorithms
+       9.1.2.  COSE Verifiable Data Structure Proofs
+   10. References
+     10.1.  Normative References
+     10.2.  Informative References
    Authors' Addresses
 
 1.  Introduction
@@ -154,7 +155,7 @@ Table of Contents
    ledgers are integrity-protected by a Merkle Tree and digital
    signatures, which may be produced within Trusted Execution
    Environments (Section 7.1).  The registration request for this
-   verifiable data structure is specified in Section 8.1.1.
+   verifiable data structure is specified in Section 9.1.1.
 
       Note to the RFC Editor: The placeholder TBD_1 denotes the
       algorithm identifier, with requested assignment 2.  The CDDL uses
@@ -327,7 +328,7 @@ Table of Contents
    Unlike some other tree algorithms, neither the index of the element
    nor the size of the tree is explicit in the inclusion proof.  Read
    from the leaf up, the left-or-right bits are the binary decomposition
-   of the index for the first k elements, where k is the largest power
+   of the index for the first p elements, where p is the largest power
    of two not greater than the tree size; for later elements the proof
    may have fewer elements than the depth of the index, and the index
    cannot be read from the proof alone.  The path is empty for a tree of
@@ -368,11 +369,12 @@ Table of Contents
 
 3.2.  Inclusion Proof Verification Algorithm
 
-   After decoding each ccf-inclusion-proof byte string, the Verifier
-   MUST validate that the decoded value is well constructed with regard
-   to the schema defined in Figure 6, including Figure 4 for the leaf,
-   and MUST reject the proof before compute_root is called if any check
-   fails.  In particular:
+   Before applying this algorithm, the Verifier MUST have validated the
+   vdp map as required in Section 5.  After decoding each ccf-inclusion-
+   proof byte string, the Verifier MUST validate that the decoded value
+   is well constructed with regard to the schema defined in Figure 6,
+   including Figure 4 for the leaf, and MUST reject the proof before
+   compute_root is called if any check fails.  In particular:
 
    *  the byte string is valid CBOR (Section 5.3.1 of [RFC8949]), in
       particular the map has no duplicate keys;
@@ -397,8 +399,9 @@ Table of Contents
    and data-hash of the attacker's choosing still recomputes a validly
    signed root (a second-preimage-style forgery).
 
-   A Verifier uses the following algorithm to verify an inclusion
-   receipt:
+   A Verifier uses the following algorithm to verify a single-type
+   inclusion receipt (if the receipt also carries consistency proofs,
+   the cross-type common-root requirement in Section 5 governs):
 
    compute_root(proof):
      h := HASH(
@@ -538,8 +541,9 @@ Table of Contents
    These checks ensure that compute_roots is only applied to well-formed
    proofs.
 
-   A consistency receipt is verified against a trusted older_root as
-   follows:
+   A single-type consistency receipt is verified against a trusted
+   older_root as follows (if the receipt also carries inclusion proofs,
+   the cross-type common-root requirement in Section 5 governs):
 
    compute_roots(proof):
      older := proof.anchor
@@ -671,9 +675,14 @@ Table of Contents
 
 6.  Privacy Considerations
 
-   See the privacy considerations section of:
-
-   *  [RFC9942]
+   The privacy considerations of [RFC9942] apply.  Every ccf-inclusion-
+   proof reveals internal-transaction-hash and cleartext revealable-
+   evidence (up to 1024 bytes) to any Verifier.  Because their formats
+   are open (Section 2.2), receipt producers are required by Section 6.2
+   of [RFC9942] to analyze what they expose: revealable-evidence
+   discloses any embedded operational or ledger metadata in cleartext,
+   and predictable preimages for internal-transaction-hash permit
+   offline guessing of internal transaction state.
 
 7.  Security Considerations
 
@@ -740,17 +749,30 @@ Table of Contents
    Merkle Tree Hash of Section 2.1; that is attested by the Transparency
    Service, and a Transparency Service signing values that are not roots
    of its ledger is the misbehaviour addressed in Section 7.1 and
-   Section 7.2.  A Verifier that needs m or n MUST obtain them from a
-   source it trusts independently of the receipt; this document does not
-   define one.
+   Section 7.2.  A Verifier that needs m or n cannot derive them from
+   the receipt and relies on a source it trusts independently of the
+   receipt; this document does not define one.
 
-8.  IANA Considerations
+8.  Operational Considerations
 
-8.1.  Additions to Existing Registries
+   Publishing a successor network's signing key (Section 7.2) is
+   deployment-specific (for example, via out-of-band governance, PKI, or
+   trust-store updates); discovery is separate from trust policy
+   (Section 7.3), and Operators need to keep continuity evidence
+   available so Verifiers can verify the transition.
+
+   Consistency audit schedules (Section 7.1) depend on deployment risk
+   tolerance and connectivity, trading detection latency against
+   verification overhead; offline or intermittent Verifiers may rely on
+   dedicated auditors for periodic checks.
+
+9.  IANA Considerations
+
+9.1.  Additions to Existing Registries
 
    The registries in this section are defined by [RFC9942].
 
-8.1.1.  COSE Verifiable Data Structure Algorithms
+9.1.1.  COSE Verifiable Data Structure Algorithms
 
    This document requests IANA to add the following new value to the
    "COSE Verifiable Data Structure Algorithms" registry under the "CBOR
@@ -767,7 +789,7 @@ Table of Contents
 
    *  Change Controller: IETF
 
-8.1.2.  COSE Verifiable Data Structure Proofs
+9.1.2.  COSE Verifiable Data Structure Proofs
 
    This document requests IANA to add the following new entries to the
    "COSE Verifiable Data Structure Proofs" registry under the "CBOR
@@ -803,9 +825,9 @@ Table of Contents
 
    *  Change Controller: IETF
 
-9.  References
+10.  References
 
-9.1.  Normative References
+10.1.  Normative References
 
    [RFC2119]  Bradner, S., "Key words for use in RFCs to Indicate
               Requirement Levels", BCP 14, RFC 2119,
@@ -856,7 +878,7 @@ Table of Contents
               DOI 10.17487/RFC9943, June 2026,
               <https://www.rfc-editor.org/rfc/rfc9943>.
 
-9.2.  Informative References
+10.2.  Informative References
 
    [CCF]      "Confidential Consortium Framework", n.d.,
               <https://github.com/microsoft/ccf>.
@@ -877,9 +899,10 @@ Table of Contents
               verify_tx.html#receipt-verification>.
 
    [COIN-FLIPPING]
-              "Coin Flipping By Telephone - A Protocol For Solving
-              Impossible Problems", DOI 10.1145/1323293.1294280, n.d.,
-              <https://dl.acm.org/doi/epdf/10.1145/1008908.1008911>.
+              Blum, M., "Coin Flipping By Telephone - A Protocol For
+              Solving Impossible Problems", DOI 10.1145/1008908.1008911,
+              January 1983,
+              <https://dl.acm.org/doi/10.1145/1008908.1008911>.
 
 Authors' Addresses
 
