@@ -5,10 +5,10 @@
 SCITT                                                        H. Birkholz
 Internet-Draft                                            Fraunhofer SIT
 Intended status: Standards Track                      A. Delignat-Lavaud
-Expires: 19 June 2027                                         C. Fournet
+Expires: 20 June 2027                                         C. Fournet
                                                              A. Chamayou
                                                       Microsoft Research
-                                                        16 December 2026
+                                                        17 December 2026
 
 
                      CCF Profile for COSE Receipts
@@ -41,7 +41,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 19 June 2027.
+   This Internet-Draft will expire on 20 June 2027.
 
 Copyright Notice
 
@@ -770,7 +770,9 @@ Table of Contents
 
 9.1.  Additions to Existing Registries
 
-   The registries in this section are defined by [RFC9942].
+   The registries in this section are defined by [RFC9942] under the
+   "CBOR Object Signing and Encryption (COSE)" registry group
+   [IANA.cose].
 
 9.1.1.  COSE Verifiable Data Structure Algorithms
 
@@ -903,6 +905,10 @@ Table of Contents
               Solving Impossible Problems", DOI 10.1145/1008908.1008911,
               January 1983,
               <https://dl.acm.org/doi/10.1145/1008908.1008911>.
+
+   [IANA.cose]
+              IANA, "CBOR Object Signing and Encryption (COSE)", n.d.,
+              <https://www.iana.org/assignments/cose>.
 
 Authors' Addresses
 
