@@ -267,10 +267,13 @@ Table of Contents
    plaintext itself, a distributed Transparency Service can sign and
    persist a Merkle root before consensus commits a transaction, and
    withholding revealable-evidence prevents a valid inclusion proof from
-   being constructed until commit.  Once the transaction is committed,
-   revealing revealable-evidence allows receipts to be issued without
-   re-signing the tree.  This mechanism is useful to implement high-
-   throughput transparency applications in Trusted Execution
+   being constructed until commit.  For this commit-then-reveal property
+   to hold, revealable-evidence MUST be unpredictable before it is
+   revealed (for example, by including sufficient fresh cryptographic
+   entropy kept secret until commit).  Once the transaction is
+   committed, revealing revealable-evidence allows receipts to be issued
+   without re-signing the tree.  This mechanism is useful to implement
+   high-throughput transparency applications in Trusted Execution
    Environments (TEEs) that only provide a limited amount of memory,
    while maintaining high availability afforded by distributed
    consensus.  For example, in CCF [CCF], internal-transaction-hash is a
@@ -687,6 +690,12 @@ Table of Contents
 7.  Security Considerations
 
    The security considerations of [RFC9942] apply.
+
+   Leaf and interior node hashes in CCF_LEDGER_SHA256 are not domain
+   separated by a prefix byte; instead, second-preimage resistance
+   between leaves (3 * HASH_SIZE bytes) and interior nodes (2 *
+   HASH_SIZE bytes) depends on Verifiers enforcing the length checks in
+   Section 3.2 and Section 4.2 before hashing.
 
 7.1.  Trusted Execution Environments
 
