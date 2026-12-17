@@ -81,6 +81,12 @@ informative:
     seriesinfo:
       DOI: 10.1145/1008908.1008911
 
+  IANA.cose:
+    title: "CBOR Object Signing and Encryption (COSE)"
+    author:
+      org: IANA
+    target: "https://www.iana.org/assignments/cose"
+
 entity:
   SELF: "RFCthis"
 
@@ -467,7 +473,7 @@ Consistency audit schedules ({{trusted-execution-environments}}) depend on deplo
 
 ## Additions to Existing Registries
 
-The registries in this section are defined by {{-cose-receipts}}.
+The registries in this section are defined by {{-cose-receipts}} under the "CBOR Object Signing and Encryption (COSE)" registry group {{IANA.cose}}.
 
 ### COSE Verifiable Data Structure Algorithms {#tree-alg-registry}
 
