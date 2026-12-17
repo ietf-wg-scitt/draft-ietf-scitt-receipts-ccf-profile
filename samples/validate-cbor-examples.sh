@@ -114,3 +114,26 @@ for f in "$inclusion_dir"/valid/*.cbor "$inclusion_dir"/invalid/*.cbor; do
 done
 
 python3 "$inclusion_dir/verify.py" "$inclusion_dir"
+
+vdp_dir="$script_dir/vdp-receipts"
+
+for f in "$vdp_dir"/valid/*.cbor "$vdp_dir"/invalid/*.cbor; do
+    case "$(basename "$f")" in
+        cddl-*)
+            echo "Expecting ${f#"$script_dir"/} to be rejected by CCF_Receipt"
+            if cddl chk/all.cddl validate "$f" 2>/dev/null; then
+                echo "error: $f unexpectedly validates" >&2
+                exit 1
+            fi
+            ;;
+        vdp-duplicate-key.cbor)
+            # A repeated map key is a CBOR validity error: left to verify.py.
+            ;;
+        *)
+            echo "Validating ${f#"$script_dir"/} against CCF_Receipt"
+            cddl chk/all.cddl validate "$f"
+            ;;
+    esac
+done
+
+python3 "$vdp_dir/verify.py" "$vdp_dir"
